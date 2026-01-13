@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Container, CssBaseline, Box } from '@mui/material';
+import { Container, CssBaseline, Box, Button } from '@mui/material';
+import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import ActivityForm from './components/ActivityForm';
 import ActivityList from './components/ActivityList';
 import { Activity, ActivityFormData } from './types/activity';
+import { exportActivitiesToCSV } from './utils/exportCSV';
 import './App.css';
 
 function App() {
@@ -28,6 +30,10 @@ function App() {
     setActivities(activities.filter(activity => activity.id !== id));
   };
 
+  const handleExportCSV = () => {
+    exportActivitiesToCSV(activities);
+  };
+
   return (
     <>
       <CssBaseline />
@@ -38,6 +44,25 @@ function App() {
             activities={activities}
             onDelete={handleDeleteActivity}
           />
+          {activities.length > 0 && (
+            <Box sx={{ mt: 3, pl: 2 }}>
+              <Button
+                variant="outlined"
+                startIcon={<FileDownloadIcon />}
+                onClick={handleExportCSV}
+                sx={{
+                  borderColor: '#9b9297',
+                  color: '#9b9297',
+                  '&:hover': {
+                    borderColor: '#7a7277',
+                    backgroundColor: 'rgba(155, 146, 151, 0.08)',
+                  },
+                }}
+              >
+                导出CSV
+              </Button>
+            </Box>
+          )}
         </Box>
       </Container>
     </>
